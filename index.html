@@ -186,9 +186,7 @@ analyzeButton.addEventListener("click", async () => {
     analysis.innerHTML = renderAssessmentMarkdown(payload.analysis);
   } catch (error) {
     summary.textContent = bis ? "Wala nahuman ang pagsusi." : "The assessment could not be completed.";
-    analysis.textContent = error.message + (bis
-      ? "\\nPalihog sulayi pag-usab. Siguroa nga kusog ang internet ug klaro ang litrato."
-      : "\\nPlease try again. Check your internet connection and photo.");
+    analysis.textContent = error.message;
   } finally {
     analyzeButton.disabled = false;
     analyzeButton.textContent = bis ? "I-scan ang dahon karon" : "Analyze leaf photo";
