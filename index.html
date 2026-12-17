@@ -7,7 +7,7 @@
 <section class="card"><h2>2. Scan a leaf / I-scan ang dahon</h2><p class="muted">Take a close, well-lit photo. Include the affected area; avoid filters and shadows.</p><label for="photo">Choose or take leaf photo</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="preview" class="preview" alt="Leaf preview"><button class="btn" id="analyze">Prepare plant assessment</button></section>
 <section class="card result" id="result"><h2>AI plant assessment / Pagsusi sa tanom</h2><p id="summary"></p><div id="analysis" style="white-space:pre-wrap;line-height:1.65;margin-top:12px"></div><div class="notice" style="margin-top:14px">Preliminary AI assessment only. A photo cannot confirm every disease or nutrient deficiency. Confirm uncertain findings with field inspection or soil/leaf testing. Follow locally registered product labels; do not apply chemicals based only on this assessment.</div></section><p class="footer">AgriDoctor AI • Early prototype • Not a substitute for agronomist advice or laboratory testing.</p></main>
 <script>
-const API_URL = "https://agridoctor-ai-api.deoc...workers.dev/analyze";
+const API_URL = "https://agridoctor-ai-api.deocuizonjr.workers.dev/analyze";
 const cropInput = document.getElementById("crop");
 const lang = document.getElementById("lang");
 const photoInput = document.getElementById("photo");
