@@ -1,10 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#176b45"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><title>AgriDoctor AI</title>
 <style>
-:root{--g:#176b45;--p:#e9f5ed;--ink:#173326;--muted:#61766a;--line:#dce8df}*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font-family:system-ui,-apple-system,sans-serif}header{background:linear-gradient(135deg,#145b3b,#258456);color:white;padding:24px 18px 30px;border-radius:0 0 24px 24px}.wrap{max-width:720px;margin:auto;padding:0 16px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:800}h1{font-size:27px;margin:25px 0 8px}.sub{font-size:14px;line-height:1.5;opacity:.9}main{padding:18px 0 40px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.cropgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crop{padding:14px;border:1.5px solid var(--line);border-radius:13px;background:white;text-align:left;color:var(--ink)}.crop.active{border-color:var(--g);background:var(--p)}.crop strong{display:block;margin-top:8px}label{display:block;font-size:13px;font-weight:650;margin:14px 0 7px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}button{font:inherit;cursor:pointer}.btn{width:100%;margin-top:14px;padding:13px;border:0;border-radius:11px;background:var(--g);color:white;font-weight:700}.preview{display:none;max-width:100%;max-height:260px;margin-top:12px;border-radius:12px}.notice{background:#fff8e8;border:1px solid #f0dfb7;border-radius:12px;padding:12px;color:#73551b;font-size:12px;line-height:1.5}.result{display:none}.footer{text-align:center;color:var(--muted);font-size:11px}@media(min-width:600px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+:root{--g:#176b45;--p:#e9f5ed;--ink:#173326;--muted:#61766a;--line:#dce8df}*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font-family:system-ui,-apple-system,sans-serif}header{background:linear-gradient(135deg,#145b3b,#258456);color:white;padding:24px 18px 30px;border-radius:0 0 24px 24px}.wrap{max-width:720px;margin:auto;padding:0 16px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:800}h1{font-size:27px;margin:25px 0 8px}.sub{font-size:14px;line-height:1.5;opacity:.9}main{padding:18px 0 40px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.cropgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crop{padding:14px;border:1.5px solid var(--line);border-radius:13px;background:white;text-align:left;color:var(--ink)}.crop.active{border-color:var(--g);background:var(--p)}.crop strong{display:block;margin-top:8px}label{display:block;font-size:13px;font-weight:650;margin:14px 0 7px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}button{font:inherit;cursor:pointer}.btn{width:100%;margin-top:14px;padding:13px;border:0;border-radius:11px;background:var(--g);color:white;font-weight:700}.preview{display:none;max-width:100%;max-height:260px;margin-top:12px;border-radius:12px}.samplegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sample{min-width:0}.sample img{width:100%;height:125px;object-fit:cover;border-radius:10px;display:block;margin-bottom:7px}.sample strong{display:block;font-size:14px;margin-bottom:5px}.sample a{font-size:13px;color:var(--g);font-weight:700}.notice{background:#fff8e8;border:1px solid #f0dfb7;border-radius:12px;padding:12px;color:#73551b;font-size:12px;line-height:1.5}.result{display:none}.footer{text-align:center;color:var(--muted);font-size:11px}@media(min-width:600px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style></head><body><header><div class="wrap"><div class="top"><div><div class="brand">🌱 AgriDoctor AI</div><small>Your Smart Farming Assistant</small></div><select id="lang" style="width:auto"><option value="en">English</option><option value="bis">Bisaya</option></select></div><h1>Healthier crops start with one scan.</h1><div class="sub">Upload a clear leaf photo for a preliminary AI-powered plant health assessment.</div></div></header>
 <main class="wrap"><section class="card"><h2>1. Choose your crop / Pilia ang tanom</h2><label for="crop">Crop / Tanom</label><select id="crop"><option value="Dragon Fruit">🌵 Dragon Fruit (Pitaya)</option><option value="Coffee">☕ Coffee / Kape</option></select><label for="age">Plant age / stage — Edad o yugto</label><input id="age" placeholder="e.g. 4 months, flowering, fruiting"><label for="farm">Farm location / Lokasyon sa uma</label><input id="farm" placeholder="e.g. Cagayan de Oro"><label for="symptoms">Observed symptoms / Nakita nga sintomas</label><input id="symptoms" placeholder="Yellowing, spots, wilting..."></section>
 <section class="card"><h2>2. Scan a leaf / I-scan ang dahon</h2><p class="muted">Take a close, well-lit photo. Include the affected area; avoid filters and shadows.</p><label for="photo">Choose or take leaf photo</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="preview" class="preview" alt="Leaf preview"><button class="btn" id="analyze">Analyze leaf photo</button></section>
+<section class="card" id="testMode">
+  <h2>Test Mode / Pagsulay gamit sample photos</h2>
+  <p class="muted">Wala kay actual photo sa farm? Open one of these sample photos, save it to your phone, then choose it above. These are reference images only—not photos from your farm.</p>
+  <div class="samplegrid">
+    <div class="sample">
+      <img src="https://www.epicgardening.com/wp-content/uploads/2024/07/Closeup-view-of-Dragon-Fruit-Plant-leaf-.jpg" alt="Sample dragon fruit stem">
+      <strong>Dragon Fruit</strong>
+      <a href="https://www.epicgardening.com/wp-content/uploads/2024/07/Closeup-view-of-Dragon-Fruit-Plant-leaf-.jpg" target="_blank" rel="noopener">Open sample photo</a>
+    </div>
+    <div class="sample">
+      <img src="https://www.nescafe.com/pe/sites/default/files/2025-08/Nescafe_SBU_Sustainability_Brazil-Articles-IBTL_Article-Image_Regen-Agriculture-4_DT_1066x1066.jpg" alt="Sample coffee leaf">
+      <strong>Coffee</strong>
+      <a href="https://www.nescafe.com/pe/sites/default/files/2025-08/Nescafe_SBU_Sustainability_Brazil-Articles-IBTL_Article-Image_Regen-Agriculture-4_DT_1066x1066.jpg" target="_blank" rel="noopener">Open sample photo</a>
+    </div>
+  </div>
+  <p class="muted">After opening: press and hold the photo, save it to Photos, then select it in “Choose or take leaf photo.” Sample image credits: Epic Gardening; NESCAFÉ.</p>
+  <div class="notice">TEST MODE: AI results from sample images are demonstrations only. They do not represent the condition of plants at the Baungon farm.</div>
+</section>
 <section class="card result" id="result"><h2>AI plant assessment / Pagsusi sa tanom</h2><p id="summary"></p><div id="analysis" style="white-space:pre-wrap;line-height:1.65;margin-top:12px"></div><div class="notice" style="margin-top:14px">Preliminary AI assessment only. A photo cannot confirm every disease or nutrient deficiency. Confirm uncertain findings with field inspection or soil/leaf testing. Follow locally registered product labels; do not apply chemicals based only on this assessment.</div></section><p class="footer">AgriDoctor AI • Early prototype • Not a substitute for agronomist advice or laboratory testing.</p></main>
 <script>
 const API_URL = "https://agridoctor-ai-api.deocuizonjr.workers.dev/analyze";
@@ -35,6 +53,27 @@ photoInput.addEventListener("change", e => {
   preview.style.display = "block";
 });
 
+async function compressPhoto(file) {
+  const imageUrl = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = imageUrl;
+    await img.decode();
+    const maxSide = 1280;
+    const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.78));
+    if (!blob) throw new Error("Could not prepare the photo. Please choose another image.");
+    return blob;
+  } finally {
+    URL.revokeObjectURL(imageUrl);
+  }
+}
+
 function readAsDataURL(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -51,14 +90,8 @@ analyzeButton.addEventListener("click", async () => {
     alert(bis ? "Palihog pili una og litrato sa dahon." : "Please choose a leaf photo first.");
     return;
   }
-  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-    alert(bis
-      ? "Palihog gamita ang JPG, PNG, o WEBP nga litrato. Ang HEIC dili pa suportado."
-      : "Please use a JPG, PNG, or WEBP photo. HEIC is not supported yet.");
-    return;
-  }
-  if (file.size > 4 * 1024 * 1024) {
-    alert(bis ? "Dako ra kaayo ang litrato. Pilia ang photo nga ubos sa 4 MB." : "Photo is too large. Please choose an image under 4 MB.");
+  if (!file.type.startsWith("image/")) {
+    alert(bis ? "Palihog pagpili og image file." : "Please choose an image file.");
     return;
   }
 
@@ -73,14 +106,16 @@ analyzeButton.addEventListener("click", async () => {
   result.scrollIntoView({ behavior: "smooth" });
 
   try {
-    const dataUrl = await readAsDataURL(file);
+    summary.textContent = bis ? "Giandam ug gipagamay ang litrato..." : "Preparing and compressing photo...";
+    const compressedPhoto = await compressPhoto(file);
+    const dataUrl = await readAsDataURL(compressedPhoto);
     const imageBase64 = dataUrl.split(",")[1];
     const response = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         imageBase64,
-        mimeType: file.type,
+        mimeType: "image/jpeg",
         crop: cropInput.value,
         language: bis ? "Bisaya" : "English",
         plantAge: document.getElementById("age").value,
